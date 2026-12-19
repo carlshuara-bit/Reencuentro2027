@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08794f">
+  <meta name="description" content="Nos volvemos a encontrar. Celebremos juntos el Reencuentro Familiar Anual en Oruro-Caquingora.">
+  <title>Reencuentro Familiar Anual | 2027</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --forest: #08794f;
+      --forest-dark: #1b3c70;
+      --cream: #fff5d9;
+      --paper: #fffefa;
+      --coral: #f45170;
+      --gold: #ffca28;
+      --aqua: #25bfd0;
+      --violet: #5640a5;
+      --ink: #29344f;
+      --muted: #626d82;
+      --shadow: 0 22px 65px rgb(37 58 105 / 13%);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: linear-gradient(145deg, #fff5d9 0%, #fffaf3 55%, #ecfaff 100%);
+      color: var(--ink);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    button, input { font: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+
+    .page-shell {
+      position: relative;
+      overflow: hidden;
+      min-height: 100vh;
+    }
+
+    .page-shell::before,
+    .page-shell::after {
+      position: absolute;
+      z-index: 0;
+      width: 250px;
+      height: 250px;
+      border: 1px solid rgb(255 202 40 / 45%);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+
+    .page-shell::before { top: 210px; left: -190px; }
+    .page-shell::after { top: 680px; right: -200px; width: 320px; height: 320px; }
+    .page-shell::after { border-color: rgb(37 191 208 / 40%); }
+
+    .hero {
+      position: relative;
+      z-index: 1;
+      padding: 48px 24px 70px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgb(255 255 255 / 22%), transparent 57%),
+        linear-gradient(125deg, #08794f 0%, #116f99 55%, var(--violet) 100%);
+      color: white;
+      text-align: center;
+    }
+
+    .hero::after {
+      position: absolute;
+      right: -5%;
+      bottom: -1px;
+      left: -5%;
+      height: 36px;
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+      background: var(--cream);
+      content: "";
+    }
+
+    .music-toggle {
+      position: absolute;
+      top: 22px;
+      right: max(22px, calc((100% - 1050px) / 2));
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 15px;
+      border: 1px solid rgb(255 255 255 / 35%);
+      border-radius: 999px;
+      background: rgb(255 255 255 / 10%);
+      color: white;
+      cursor: pointer;
+      transition: background 180ms ease, transform 180ms ease;
+    }
+
+    .music-toggle:hover { transform: translateY(-2px); background: rgb(255 255 255 / 19%); }
+    .music-toggle:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+
+    .music-icon { display: inline-block; font-size: 1.05rem; }
+    .music-toggle.is-playing .music-icon { animation: music-bounce 850ms ease-in-out infinite alternate; }
+
+    .eyebrow {
+      margin: 28px 0 11px;
+      color: #f3d996;
+      font-size: .79rem;
+      font-weight: 700;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, p { margin-top: 0; }
+
+    .hero h1 {
+      max-width: 860px;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.6rem, 7vw, 5.6rem);
+      font-weight: 500;
+      letter-spacing: -.045em;
+      line-height: 1.04;
+      text-wrap: balance;
+      animation: title-arrive 900ms cubic-bezier(.2, .75, .3, 1) both;
+    }
+
+    .hero h1 > span { display: block; color: #ffda4a; font-style: italic; }
+
+    .bounce-word { display: inline-block; white-space: nowrap; }
+
+    .bounce-letter {
+      display: inline-block;
+      animation: letter-bounce 1.25s ease-in-out infinite;
+      animation-delay: calc(var(--letter-index) * 45ms);
+    }
+
+    .title-lockup {
+      display: flex;
+      width: fit-content;
+      max-width: 100%;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(14px, 3vw, 30px);
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .family-logo {
+      display: block;
+      width: clamp(68px, 11vw, 112px);
+      height: auto;
+      flex: 0 0 auto;
+      filter: drop-shadow(0 7px 12px rgb(20 41 29 / 25%));
+      animation: fade-up 850ms 100ms both;
+    }
+
+    .hero h1 .family-name {
+      margin-top: .13em;
+      color: #fffaf0;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      font-size: .43em;
+      font-style: normal;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .hero-subtitle {
+      margin: 19px auto 0;
+      color: rgb(255 255 255 / 84%);
+      font-size: clamp(1rem, 2.2vw, 1.2rem);
+      animation: fade-up 850ms 180ms both;
+    }
+
+    .gathering-art {
+      position: relative;
+      width: min(660px, 100%);
+      margin: 39px auto 0;
+      aspect-ratio: 16 / 7;
+      overflow: hidden;
+      border: 1px solid rgb(255 255 255 / 36%);
+      border-radius: 22px;
+      background: #19271e;
+      box-shadow: 0 20px 50px rgb(20 41 29 / 25%);
+      animation: fade-up 900ms 280ms both;
+    }
+
+    .family-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: #19271e;
+      object-fit: cover;
+    }
+
+    .video-placeholder {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      padding: 20px;
+      color: rgb(255 255 255 / 88%);
+      font-size: .95rem;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .video-placeholder[hidden] { display: none; }
+
+    main {
+      position: relative;
+      z-index: 1;
+      width: min(100% - 40px, 920px);
+      margin: 0 auto;
+      padding: 27px 0 72px;
+    }
+
+    .invite-copy {
+      max-width: 700px;
+      margin: 4px auto 38px;
+      text-align: center;
+    }
+
+    .section-label {
+      margin-bottom: 12px;
+      color: #a64055;
+      font-size: .77rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .invite-copy h2 {
+      margin-bottom: 15px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.75rem, 4vw, 2.6rem);
+      font-weight: 500;
+      line-height: 1.2;
+      text-wrap: balance;
+      animation: text-arrive 850ms 120ms both;
+    }
+
+    .invite-copy h2::after {
+      display: block;
+      width: 66px;
+      height: 3px;
+      margin: 15px auto 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--coral), var(--gold));
+      content: "";
+      animation: underline-grow 850ms 400ms both;
+    }
+
+    .invite-copy p:last-child {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.1rem);
+      animation: fade-up 850ms 240ms both;
+    }
+
+    .celebration-section {
+      margin: 0 auto 32px;
+      padding: clamp(24px, 5vw, 38px);
+      border: 1px solid #ffbdc7;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #fff0f2 0%, #fff7dc 52%, #e8fbff 100%);
+      text-align: center;
+      box-shadow: var(--shadow);
+      animation: fade-up 850ms 180ms both;
+    }
+
+    .celebration-section h2 {
+      margin-bottom: 10px;
+      color: var(--forest-dark);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
+      font-weight: 500;
+    }
+
+    .celebration-section > p:not(.section-label) {
+      max-width: 680px;
+      margin: 0 auto 20px;
+      color: var(--muted);
+    }
+
+    .activity-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .activity-list li {
+      padding: 8px 14px;
+      border: 1px solid #eadcfb;
+      border-radius: 999px;
+      background: #fffefa;
+      color: var(--forest-dark);
+      font-size: .88rem;
+      font-weight: 600;
+      animation: chip-pop 650ms both;
+    }
+
+    .activity-list li:nth-child(1) { border-color: #ffc1c8; background: #fff0f2; }
+    .activity-list li:nth-child(2) { border-color: #ffe092; background: #fff7dc; }
+    .activity-list li:nth-child(3) { border-color: #9ce8ef; background: #e8fbff; }
+    .activity-list li:nth-child(4) { border-color: var(--violet); background: #f1edff; }
+
+    .activity-list li:nth-child(2) { animation-delay: 100ms; }
+    .activity-list li:nth-child(3) { animation-delay: 200ms; }
+    .activity-list li:nth-child(4) { animation-delay: 300ms; }
+
+    .organizers {
+      margin: 30px auto 0;
+      padding: 20px 24px;
+      border: 1px solid rgb(228 183 91 / 58%);
+      border-radius: 16px;
+      background: var(--forest);
+      color: white;
+      text-align: center;
+      animation: organizer-glow 3s ease-in-out infinite;
+    }
+
+    .organizers-label {
+      margin: 0 0 4px;
+      color: #f3d996;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    .organizers-names {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.25rem, 3vw, 1.65rem);
+      font-weight: 600;
+    }
+
+    .organizers-note {
+      margin: 5px 0 0;
+      color: rgb(255 255 255 / 82%);
+      font-size: .9rem;
+    }
+
+    .celebration-confetti {
+      position: fixed;
+      z-index: 10;
+      inset: 0;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -20px;
+      left: var(--left);
+      width: var(--piece-width);
+      height: var(--piece-height);
+      border-radius: 2px;
+      background: var(--piece-color);
+      opacity: 0;
+      animation: confetti-fall var(--duration) var(--delay) linear infinite;
+    }
+
+    .event-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin: 0 auto 30px;
+    }
+
+    .detail-card {
+      min-height: 126px;
+      padding: 24px;
+      border: 1px solid #e5e9f4;
+      border-top: 4px solid var(--coral);
+      border-radius: 18px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .detail-card:nth-child(2) { border-top-color: var(--aqua); }
+
+    .detail-heading {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 7px;
+      color: var(--muted);
+      font-size: .77rem;
+      font-weight: 700;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    .detail-icon { font-size: 1.2rem; }
+
+    .detail-value {
+      margin: 0;
+      color: var(--forest-dark);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.15rem, 3vw, 1.45rem);
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .detail-note { margin: 5px 0 0; color: var(--muted); font-size: .9rem; }
+
+    .countdown-panel {
+      padding: clamp(26px, 5vw, 41px);
+      border-radius: 22px;
+      background: var(--forest-dark);
+      color: white;
+      text-align: center;
+      box-shadow: 0 20px 55px rgb(32 61 49 / 19%);
+    }
+
+    .countdown-panel h2 {
+      margin-bottom: 5px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.55rem, 4vw, 2rem);
+      font-weight: 500;
+    }
+
+    .countdown-note { margin-bottom: 23px; color: rgb(255 255 255 / 85%); font-size: .93rem; }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(8px, 3vw, 19px);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .time-unit {
+      padding: 16px 8px 13px;
+      border: 1px solid rgb(255 255 255 / 19%);
+      border-radius: 14px;
+      background: rgb(255 255 255 / 7%);
+    }
+
+    .time-value {
+      display: block;
+      color: #ffda4a;
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(1.8rem, 7vw, 3.25rem);
+      font-weight: 700;
+      letter-spacing: -.04em;
+      line-height: 1.1;
+    }
+
+    .time-label {
+      display: block;
+      margin-top: 8px;
+      color: #ffedb0;
+      font-size: clamp(.64rem, 1.7vw, .77rem);
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .countdown-message { margin: 20px 0 0; color: #f3d996; font-weight: 600; }
+
+    .closing {
+      margin: 28px 0 0;
+      color: var(--muted);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.15rem;
+      font-style: italic;
+      text-align: center;
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      padding: 19px 20px 25px;
+      color: var(--muted);
+      font-size: .82rem;
+      text-align: center;
+    }
+
+    [data-reveal] { animation: fade-up 750ms both; }
+
+    @keyframes title-arrive {
+      from { opacity: 0; transform: translateY(17px); letter-spacing: .005em; }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes text-arrive {
+      from { opacity: 0; transform: translateY(14px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes letter-bounce {
+      0%, 100% { transform: translateY(0); }
+      18% { transform: translateY(-.22em); }
+      32% { transform: translateY(0); }
+      45% { transform: translateY(-.08em); }
+      56% { transform: translateY(0); }
+    }
+
+    @keyframes underline-grow {
+      from { opacity: 0; transform: scaleX(.1); }
+      to { opacity: 1; transform: scaleX(1); }
+    }
+
+    @keyframes chip-pop {
+      from { opacity: 0; transform: translateY(8px) scale(.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes organizer-glow {
+      0%, 100% { box-shadow: 0 8px 24px rgb(32 61 49 / 12%); }
+      50% { box-shadow: 0 10px 32px rgb(228 183 91 / 30%); }
+    }
+
+    @keyframes confetti-fall {
+      0% { opacity: 0; transform: translate3d(0, -4vh, 0) rotate(0); }
+      8% { opacity: 1; }
+      92% { opacity: 1; }
+      100% { opacity: 0; transform: translate3d(var(--drift), 105vh, 0) rotate(650deg); }
+    }
+
+    @keyframes music-bounce { to { transform: translateY(-3px) rotate(8deg); } }
+
+    @media (max-width: 560px) {
+      .hero { padding: 72px 18px 52px; }
+      .music-toggle { top: 15px; right: 15px; padding: 8px 12px; font-size: .84rem; }
+      .eyebrow { margin-top: 20px; font-size: .7rem; }
+      .title-lockup { gap: 12px; }
+      .family-logo { width: clamp(54px, 17vw, 72px); }
+      .hero h1 { font-size: clamp(1.8rem, 8.5vw, 2.8rem); }
+      .hero h1 .family-name { font-size: .4em; letter-spacing: .1em; }
+      .gathering-art { margin-top: 29px; border-radius: 16px; }
+      main { width: min(100% - 32px, 920px); padding-top: 23px; }
+      .event-card { grid-template-columns: 1fr; gap: 12px; }
+      .detail-card { min-height: auto; padding: 19px 20px; }
+      .countdown-panel { border-radius: 18px; }
+      .time-unit { padding: 14px 4px 11px; border-radius: 11px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="Activar música de fondo">
+        <span class="music-icon" aria-hidden="true">♫</span>
+        <span id="music-label">Activar música</span>
+      </button>
+      <p class="eyebrow">Una fecha para volver a abrazarnos</p>
+      <div class="title-lockup">
+        <img class="family-logo" src="otros/logo.png" alt="Logo de la Familia Cahuana">
+        <h1>Reencuentro <span>Familiar Anual</span><span class="family-name">Familia Cahuana</span></h1>
+      </div>
+      <p class="hero-subtitle">Los mejores recuerdos se hacen cuando estamos juntos.</p>
+
+      <div class="gathering-art" id="video-stage" aria-label="Espacio para el video familiar">
+        <video class="family-video" id="family-video" controls playsinline preload="metadata" aria-label="Video del reencuentro familiar">
+          <source src="otros/video.mp4" type="video/mp4">
+        </video>
+        <p class="video-placeholder" id="video-placeholder">Agrega el archivo <strong>video.mp4</strong> a la carpeta <strong>otros</strong> para mostrar el video aquí.</p>
+      </div>
+    </header>
+
+    <audio id="background-music" src="otros/bonito.mp3" autoplay loop preload="auto"></audio>
+
+    <main>
+      <section class="invite-copy" aria-labelledby="welcome-title">
+        <p class="section-label">¡La familia nos espera!</p>
+        <h2 id="welcome-title">Un día para compartir, reír y crear recuerdos</h2>
+        <p>Preparemos el corazón para una jornada llena de alegría. Nos esperan juegos, actividades recreativas, buena conversación y ese cariño que solo se encuentra en familia. ¡Ven con ganas de disfrutar y de abrazar a los tuyos!</p>
+      </section>
+
+      <section class="celebration-section" aria-labelledby="celebration-title">
+        <p class="section-label">Risas, abrazos y buenos momentos</p>
+        <h2 id="celebration-title">¡Celebremos todo lo que nos une!</h2>
+        <p>Este reencuentro es la oportunidad perfecta para ponernos al día, compartir nuestras historias y disfrutar juntos. Que no falten las sonrisas, las fotos, la música y el cariño de toda la familia.</p>
+        <ul class="activity-list" aria-label="Actividades para compartir">
+          <li>🎲 Juegos y diversión</li>
+          <li>🍽️ Compartir en familia</li>
+          <li>📸 Fotos y recuerdos</li>
+          <li>💃 Música y alegría</li>
+        </ul>
+      </section>
+
+      <section class="event-card" aria-label="Detalles del evento">
+        <article class="detail-card">
+          <div class="detail-heading"><span class="detail-icon" aria-hidden="true">📅</span> Fecha y hora</div>
+          <p class="detail-value">Sábado, 2 de enero de 2027</p>
+          <p class="detail-note">A horas 08:00 a. m.</p>
+        </article>
+        <article class="detail-card">
+          <div class="detail-heading"><span class="detail-icon" aria-hidden="true">📍</span> Lugar del encuentro</div>
+          <p class="detail-value">Oruro – Caquingora</p>
+          <p class="detail-note">¡Te esperamos con toda la familia!</p>
+        </article>
+      </section>
+
+      <section class="countdown-panel" aria-labelledby="countdown-title">
+        <h2 id="countdown-title">¡Ya falta poquito!</h2>
+        <p class="countdown-note">Comienza la cuenta regresiva para volver a encontrarnos.</p>
+        <div class="countdown" role="timer" aria-label="Cuenta regresiva para el evento">
+          <div class="time-unit"><span class="time-value" id="days">--</span><span class="time-label">Días</span></div>
+          <div class="time-unit"><span class="time-value" id="hours">--</span><span class="time-label">Horas</span></div>
+          <div class="time-unit"><span class="time-value" id="minutes">--</span><span class="time-label">Minutos</span></div>
+          <div class="time-unit"><span class="time-value" id="seconds">--</span><span class="time-label">Segundos</span></div>
+        </div>
+        <p class="countdown-message" id="countdown-message" aria-live="polite"></p>
+      </section>
+
+      <section class="organizers" aria-label="Organizadores del evento">
+        <p class="organizers-label">Con cariño, organizan</p>
+        <p class="organizers-names">Familias Ramos y Huarachi</p>
+        <p class="organizers-note">¡Los esperamos para vivir una jornada inolvidable!</p>
+      </section>
+
+      <p class="closing">Con mucho cariño, ¡los esperamos para celebrar juntos!</p>
+    </main>
+
+    <footer>Reencuentro Familiar Anual · Oruro, Bolivia · 2027</footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var eventTime = new Date("2027-01-02T08:00:00-04:00").getTime();
+      var countdownMessage = document.getElementById("countdown-message");
+      var countdownIds = ["days", "hours", "minutes", "seconds"];
+      var timer;
+
+      function animateInvitationLetters() {
+        var textElements = document.querySelectorAll([
+          ".eyebrow",
+          ".hero h1",
+          ".hero-subtitle",
+          ".section-label",
+          "#welcome-title",
+          ".invite-copy > p:last-child",
+          "#celebration-title",
+          ".celebration-section > p:not(.section-label)",
+          ".detail-value",
+          ".detail-note",
+          "#countdown-title",
+          ".countdown-note",
+          ".time-label",
+          ".organizers-label",
+          ".organizers-names",
+          ".organizers-note",
+          ".closing",
+          "footer"
+        ].join(","));
+
+        textElements.forEach(function (element) {
+          var letterIndex = 0;
+          var walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+          var textNodes = [];
+          while (walker.nextNode()) {
+            textNodes.push(walker.currentNode);
+          }
+
+          textNodes.forEach(function (textNode) {
+            var fragment = document.createDocumentFragment();
+            (textNode.nodeValue || "").split(/(\s+)/).forEach(function (part) {
+              if (!part || /^\s+$/.test(part)) {
+                fragment.appendChild(document.createTextNode(part));
+                return;
+              }
+
+              var word = document.createElement("span");
+              word.className = "bounce-word";
+              Array.from(part).forEach(function (character) {
+                var letter = document.createElement("span");
+                letter.className = "bounce-letter";
+                letter.style.setProperty("--letter-index", letterIndex);
+                letter.textContent = character;
+                word.appendChild(letter);
+                letterIndex += 1;
+              });
+              fragment.appendChild(word);
+            });
+            textNode.parentNode.replaceChild(fragment, textNode);
+          });
+        });
+      }
+
+      function celebrateArrival() {
+        var layer = document.createElement("div");
+        var colors = ["#ff4f70", "#ffd43b", "#15c4d2", "#8bd448", "#8c56df", "#ff8b38", "#f448a0"];
+        layer.className = "celebration-confetti";
+        layer.setAttribute("aria-hidden", "true");
+        for (var index = 0; index < 38; index += 1) {
+          var piece = document.createElement("span");
+          piece.className = "confetti-piece";
+          piece.style.setProperty("--left", Math.random() * 100 + "%");
+          piece.style.setProperty("--piece-width", 5 + Math.random() * 6 + "px");
+          piece.style.setProperty("--piece-height", 8 + Math.random() * 9 + "px");
+          piece.style.setProperty("--piece-color", colors[index % colors.length]);
+          piece.style.setProperty("--duration", 3.2 + Math.random() * 2 + "s");
+          piece.style.setProperty("--delay", Math.random() * 1.2 + "s");
+          piece.style.setProperty("--drift", (Math.random() * 140 - 70) + "px");
+          layer.appendChild(piece);
+        }
+        document.body.appendChild(layer);
+      }
+
+      animateInvitationLetters();
+      celebrateArrival();
+
+      function updateCountdown() {
+        var remaining = eventTime - Date.now();
+        if (remaining <= 0) {
+          countdownIds.forEach(function (id) {
+            document.getElementById(id).textContent = "00";
+          });
+          countdownMessage.textContent = "¡Hoy es el gran reencuentro! ¡Que comience la celebración!";
+          window.clearInterval(timer);
+          return;
+        }
+
+        var days = Math.floor(remaining / 86400000);
+        var hours = Math.floor((remaining % 86400000) / 3600000);
+        var minutes = Math.floor((remaining % 3600000) / 60000);
+        var seconds = Math.floor((remaining % 60000) / 1000);
+        [days, hours, minutes, seconds].forEach(function (value, index) {
+          document.getElementById(countdownIds[index]).textContent = String(value).padStart(2, "0");
+        });
+        countdownMessage.textContent = "";
+      }
+
+      updateCountdown();
+      timer = window.setInterval(updateCountdown, 1000);
+
+      var musicButton = document.getElementById("music-toggle");
+      var musicLabel = document.getElementById("music-label");
+      var music = document.getElementById("background-music");
+      var familyVideo = document.getElementById("family-video");
+      var videoPlaceholder = document.getElementById("video-placeholder");
+
+      familyVideo.addEventListener("loadeddata", function () {
+        videoPlaceholder.hidden = true;
+      });
+
+      familyVideo.addEventListener("error", function () {
+        videoPlaceholder.textContent = "No se pudo cargar otros/video.mp4. Revisa que el archivo exista en esa carpeta.";
+      });
+
+      function syncMusicButton(isPlaying) {
+        if (isPlaying) {
+          musicButton.classList.add("is-playing");
+          musicButton.setAttribute("aria-pressed", "true");
+          musicButton.setAttribute("aria-label", "Pausar música de fondo");
+          musicLabel.textContent = "Pausar música";
+        } else {
+          musicButton.classList.remove("is-playing");
+          musicButton.setAttribute("aria-pressed", "false");
+          musicButton.setAttribute("aria-label", "Activar música de fondo");
+          musicLabel.textContent = "Activar música";
+        }
+      }
+
+      function startMusic() {
+        if (!music.paused) {
+          syncMusicButton(true);
+          return Promise.resolve(true);
+        }
+
+        return music.play().then(function () {
+          syncMusicButton(true);
+          return true;
+        }).catch(function (error) {
+          if (error.name === "NotAllowedError") {
+            musicLabel.textContent = "Toca para activar música";
+            musicButton.setAttribute("aria-label", "Activa la música con un toque");
+          } else {
+            musicLabel.textContent = "No se pudo reproducir la música";
+            musicButton.setAttribute("aria-label", "No se pudo reproducir bonito.mp3");
+          }
+          return false;
+        });
+      }
+
+      music.addEventListener("error", function () {
+        musicLabel.textContent = "No se pudo cargar la música";
+        musicButton.setAttribute("aria-label", "No se pudo cargar otros/bonito.mp3");
+      });
+
+      function handleFirstInteraction(event) {
+        if (!music.paused || music.error || musicButton.contains(event.target)) {
+          return;
+        }
+        startMusic().then(function (isPlaying) {
+          if (isPlaying) {
+            document.removeEventListener("pointerdown", handleFirstInteraction);
+            document.removeEventListener("keydown", handleFirstInteraction);
+          }
+        });
+      }
+
+      document.addEventListener("pointerdown", handleFirstInteraction);
+      document.addEventListener("keydown", handleFirstInteraction);
+
+      musicButton.addEventListener("click", function () {
+        if (!music.paused) {
+          music.pause();
+          syncMusicButton(false);
+        } else {
+          startMusic();
+        }
+      });
+
+      startMusic();
+    }());
+  </script>
+</body>
+</html>
